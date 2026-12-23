@@ -136,9 +136,13 @@ bool VertexPolygon::containsPoint(Point point) const noexcept {
         const Point b = vertices_[(i + 1) % count_];
         if (onSegment(a, b, point)) return true;
 
-        // A half-open y interval counts a ray through a vertex at most once.
-        if ((a.y > point.y) != (b.y > point.y)
-            && ((cross(a, b, point) > 0) == (b.y > a.y))) {
+        // The lower endpoint is included and the upper one is excluded.
+        if ((a.y > point.y) == (b.y > point.y)) continue;
+
+        // cross(a, b, point) = (b.y - a.y) * (intersection_x - point.x).
+        const auto orientation = cross(a, b, point);
+        const bool crossesToTheRight = b.y > a.y ? orientation > 0 : orientation < 0;
+        if (crossesToTheRight) {
             inside = !inside;
         }
     }

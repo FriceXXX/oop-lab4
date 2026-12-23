@@ -128,3 +128,11 @@ TEST(Variant15, ConvexSquareContainsCenterAndEdge) {
     EXPECT_TRUE(square.containsPoint({1, 0.5}));
     EXPECT_FALSE(square.containsPoint({1.00001, 0.5}));
 }
+
+TEST(Variant15, RayThroughVertexUsesHalfOpenEdges) {
+    const Pentagon polygon({0, 0}, {4, 0}, {4, 4}, {2, 6}, {0, 4});
+    EXPECT_TRUE(polygon.containsPoint({2, 4}));
+    EXPECT_TRUE(polygon.containsPoint({0, 4}));
+    EXPECT_FALSE(polygon.containsPoint({-1, 4}));
+    EXPECT_FALSE(polygon.containsPoint({-1, 6}));
+}
